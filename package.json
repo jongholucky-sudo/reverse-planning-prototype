@@ -1,0 +1,19 @@
+{
+  "name": "reverse-planning-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "description": "역기획 프로젝트 프로토타입",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "lint": "eslint ."
+  },
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.1"
+  }
+}
