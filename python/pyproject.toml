@@ -1,0 +1,15 @@
+[project]
+name = "reverse-planning-prototype"
+version = "0.1.0"
+description = "역기획 프로젝트 프로토타입"
+requires-python = ">=3.10"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
