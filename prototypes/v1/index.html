@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>환급 영수증 시안 v1</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/black-han-sans@5/index.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard-dynamic-subset.min.css" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="screen">
+      <p class="notice">역기획 학습용 비공식 시안 · 금액은 모두 예시</p>
+
+      <header class="hero">
+        <h1 id="headline">숨은 환급금,<br />진짜 받을 돈만<br />뽑아드려요</h1>
+        <p class="amount" id="amount" hidden></p>
+        <p class="sub" id="sub">이용료까지 뺀 금액을 영수증으로 먼저 보여드려요.</p>
+      </header>
+
+      <section class="printer" aria-label="환급 영수증 출력기">
+        <button class="print" id="print" type="button">내 환급 영수증 뽑기</button>
+        <div class="slot" aria-hidden="true"></div>
+      </section>
+
+      <div class="feed" id="feed">
+        <div class="feed-clip">
+          <article class="receipt" id="receipt" aria-labelledby="receipt-title" inert>
+            <h2 id="receipt-title">환급 영수증</h2>
+            <p class="hint">받을 연도를 눌러 골라보세요</p>
+            <ul class="items" id="items"></ul>
+            <dl class="totals">
+              <div><dt>예상 환급액</dt><dd id="refund"></dd></div>
+              <div class="fee"><dt id="fee-label"></dt><dd id="fee"></dd></div>
+              <div class="net"><dt>내 통장으로</dt><dd id="net"></dd></div>
+            </dl>
+            <p class="fine">예상 금액이에요. 세무서 검토 뒤 달라질 수 있고, 이용료도 실제 받은 금액으로 다시 계산해요.</p>
+            <button class="apply" id="apply" type="button">이대로 신청하기</button>
+            <p class="done" id="done" role="status"></p>
+          </article>
+        </div>
+      </div>
+    </main>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
