@@ -1,0 +1,160 @@
+/* 색은 피그마 디자인 시스템 Foundations의 이름과 값을 따릅니다. */
+:root {
+  --bg-canvas: #f6f7fb;
+  --bg-surface: #ffffff;
+  --bg-brand: #2f5bea;
+  --bg-brand-soft: #eef2fe;
+  --bg-confirmed-soft: #e8f5ee;
+  --bg-pending-soft: #fff7eb;
+  --bg-muted: #eef0f4;
+  --bg-disabled: #e2e5ec;
+  --text-primary: #14161c;
+  --text-secondary: #4b5263;
+  --text-brand: #1e3fb0;
+  --text-confirmed: #1f7a55;
+  --text-pending: #8a4b08;
+  --border-strong: #d5d9e2;
+  --data-confirmed: #1f7a55;
+  --data-pending: #e8a33d;
+}
+
+*, ::before, ::after { box-sizing: border-box; margin: 0; }
+body {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+body:has([data-screen="start"]) { background: var(--bg-brand); }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+h1:focus { outline: none; }
+:focus-visible { outline: 3px solid var(--text-brand); outline-offset: 2px; }
+h2 { font-size: 16px; font-weight: 700; }
+
+.app { max-width: 440px; min-height: 100dvh; margin: 0 auto; display: flex; flex-direction: column; }
+.top { display: flex; align-items: center; gap: 4px; min-height: 60px; padding: 8px 20px; }
+.top h1 { font-size: 18px; font-weight: 700; }
+.back { width: 44px; height: 44px; margin-left: -14px; border: 0; background: none; font-size: 20px; }
+.app > main:not(.start) { flex: 1; padding: 0 20px 24px; display: grid; gap: 14px; align-content: start; }
+.actions {
+  position: sticky;
+  bottom: 0;
+  padding: 12px 20px calc(20px + env(safe-area-inset-bottom));
+  display: grid;
+  gap: 10px;
+  background: var(--bg-canvas);
+}
+.actions:empty { display: none; }
+
+.btn { min-height: 56px; width: 100%; padding: 0 16px; border: 0; border-radius: 12px; font-size: 16px; font-weight: 700; }
+.primary { background: var(--bg-brand); color: #fff; }
+.primary:disabled { background: var(--bg-disabled); color: var(--text-secondary); cursor: default; }
+.secondary { background: var(--bg-surface); border: 1px solid var(--border-strong); }
+.small-btn { min-height: 44px; font-size: 15px; }
+.small-btn[aria-pressed="true"] { background: var(--bg-confirmed-soft); border-color: transparent; color: var(--text-confirmed); }
+
+.card { min-width: 0; padding: 16px; border: 0; border-radius: 20px; background: var(--bg-surface); display: grid; gap: 10px; }
+.card.picked { box-shadow: inset 0 0 0 2px var(--bg-brand); }
+.card.brand-soft { background: var(--bg-brand-soft); }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.card-head b { white-space: nowrap; }
+.big { font-size: 21px; }
+.label { color: var(--text-secondary); font-size: 14px; }
+.amount { font-size: 38px; font-weight: 800; line-height: 1.2; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.small { color: var(--text-secondary); font-size: 13px; }
+.lead { font-size: 23px; font-weight: 700; line-height: 1.35; }
+.lead-note { margin-top: -10px; font-size: 14px; }
+.good-text { color: var(--text-confirmed); }
+.pending-text { color: var(--text-pending); }
+.brand-text { color: var(--text-brand); }
+
+.row { display: flex; justify-content: space-between; gap: 12px; padding: 4px 0; }
+.row dt { color: var(--text-secondary); }
+.row dd { font-variant-numeric: tabular-nums; text-align: right; }
+.row.strong { font-weight: 700; }
+.row.strong dt { color: var(--text-primary); }
+.row.confirmed dd { color: var(--text-confirmed); }
+.row.pending dd { color: var(--text-pending); }
+.row.brand dd { color: var(--text-brand); }
+.stacked .row { display: block; }
+.stacked dt { font-size: 13px; }
+.stacked dd { text-align: left; font-weight: 700; }
+
+fieldset { min-width: 0; padding: 0; border: 0; }
+legend { padding: 0; font-weight: 600; }
+fieldset.card { padding: 16px; }
+fieldset.card legend { float: left; width: 100%; }
+.options { display: flex; gap: 6px; margin-top: 8px; clear: both; }
+.options label { flex: 1; position: relative; cursor: pointer; }
+.options input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.options span { display: grid; place-items: center; min-height: 46px; border: 1px solid var(--border-strong); border-radius: 10px; }
+.options input:checked + span { background: var(--bg-brand); border-color: var(--bg-brand); color: #fff; font-weight: 700; }
+.options input:focus-visible + span { outline: 3px solid var(--text-brand); outline-offset: 2px; }
+
+.verdict { padding: 10px 14px; border-radius: 12px; font-size: 14px; }
+.verdict:empty { display: none; }
+.verdict.good { background: var(--bg-confirmed-soft); color: var(--text-confirmed); }
+.verdict.wait { background: var(--bg-pending-soft); color: var(--text-pending); }
+.verdict.off { background: var(--bg-muted); }
+.verdict.info { background: var(--bg-brand-soft); }
+
+.meter { height: 10px; border-radius: 5px; background: var(--bg-muted); overflow: hidden; }
+.meter i { display: block; height: 100%; border-radius: 5px; background: var(--bg-brand); }
+.meter .grey { background: var(--text-secondary); }
+
+.steps { list-style: none; gap: 0; }
+.steps li { position: relative; padding: 0 0 20px 38px; }
+.steps li:last-child { padding-bottom: 0; }
+.steps li::before { content: ""; position: absolute; left: 0; top: 0; width: 24px; height: 24px; border: 2px solid var(--border-strong); border-radius: 50%; background: var(--bg-surface); z-index: 1; }
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: 11px; top: 24px; bottom: 0; width: 2px; background: var(--border-strong); }
+.steps .done::before { background: var(--bg-brand); border-color: var(--bg-brand); }
+.steps .done::after { background: var(--bg-brand) !important; }
+.steps .now::before { border: 7px solid var(--bg-brand); }
+.steps .now b { color: var(--text-brand); }
+.steps b, .steps span { display: block; }
+.steps span { color: var(--text-secondary); font-size: 13px; }
+
+.demo { padding: 16px; border: 1px dashed var(--text-secondary); border-radius: 20px; }
+.demo h2 { font-size: 14px; }
+.demo-actions { display: flex; gap: 8px; margin-top: 10px; }
+.end-text { font-size: 17px; }
+
+/* 첫 화면: v1의 영수증 출력기를 디자인 시스템 색으로 옮겼습니다. */
+.start { flex: 1; padding: 16px 20px 40px; background: var(--bg-brand); color: #fff; }
+.start :focus-visible { outline-color: #fff; }
+.start .receipt :focus-visible { outline-color: var(--text-brand); }
+.notice { font-size: 13px; font-weight: 600; }
+.hero { min-height: 270px; padding: 24px 0; display: flex; flex-direction: column; justify-content: flex-end; }
+.printed .hero { min-height: 170px; }
+.hero h1 { font-size: 19px; font-weight: 700; }
+.hero .headline { font-size: clamp(42px, 12.5vw, 54px); font-weight: 900; line-height: 1.14; letter-spacing: -0.03em; }
+.hero .amount { font-size: clamp(50px, 15.5vw, 66px); font-weight: 900; white-space: nowrap; }
+.sub { margin-top: 12px; font-size: 17px; font-weight: 500; }
+.printer { padding: 18px 18px 16px; border-radius: 22px; background: var(--text-primary); }
+.printer-label { min-height: 44px; display: grid; place-items: center; font-weight: 600; }
+.print { min-height: 60px; background: #fff; color: var(--text-primary); font-size: 19px; }
+.slot { height: 8px; margin-top: 16px; border-radius: 4px; background: #000; }
+.feed { position: relative; margin: -20px 32px 0; display: grid; grid-template-rows: 0fr; color: var(--text-primary); }
+.feed-clip { min-height: 44px; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+.printed .feed { grid-template-rows: 1fr; animation: feed 1.7s steps(26, end); }
+@keyframes feed { from { grid-template-rows: 0fr; } }
+.receipt {
+  flex-shrink: 0;
+  padding: 26px 18px 46px;
+  display: grid;
+  gap: 12px;
+  background: #fff;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 5.5px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / 12px 6px repeat-x;
+}
+.receipt h2 { font-size: 20px; font-weight: 800; }
+.bar { height: 14px; border-radius: 7px; background: var(--data-pending); overflow: hidden; }
+.bar i { display: block; height: 100%; background: var(--data-confirmed); }
+.dashed { border-top: 2px dashed var(--text-primary); padding-top: 10px; }
+.receipt .btn { margin-top: 4px; padding: 0 8px; }
+
+@media (prefers-reduced-motion: reduce) { .printed .feed { animation: none; } }
