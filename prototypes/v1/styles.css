@@ -1,0 +1,157 @@
+:root {
+  --bg: #ff7a33;
+  --ink: #21130a;
+  --paper: #ffffff;
+  --muted: #6b5a50;
+  --accent: #c43d00;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+  line-height: 1.5;
+  word-break: keep-all;
+}
+
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--paper); outline-offset: 3px; }
+.receipt :focus-visible { outline-color: var(--ink); }
+
+.screen {
+  max-width: 440px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 16px 20px 40px;
+  display: flex;
+  flex-direction: column;
+}
+
+.notice { font-size: 13px; font-weight: 600; }
+
+.hero {
+  min-height: 286px;
+  padding: 28px 0 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+h1, .amount {
+  font-family: "Black Han Sans", Pretendard, sans-serif;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+h1 { font-size: clamp(42px, 13vw, 54px); line-height: 1.12; }
+.printed h1 { font-size: 28px; }
+.amount {
+  font-size: clamp(56px, 18.5vw, 80px);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sub { margin-top: 12px; font-size: 17px; font-weight: 500; }
+
+.printer {
+  position: relative;
+  z-index: 1;
+  padding: 18px 18px 16px;
+  border-radius: 22px;
+  background: var(--ink);
+}
+
+.print {
+  width: 100%;
+  min-height: 60px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--paper);
+  font-size: 19px;
+  font-weight: 800;
+  transition: transform 0.12s;
+}
+.print:active { transform: translateY(2px); }
+.print:disabled { cursor: default; }
+.printed .print {
+  min-height: 44px;
+  background: transparent;
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.slot { height: 8px; margin-top: 16px; border-radius: 4px; background: #000; }
+
+/* 종이가 출력구 아래로 밀려 나오도록 높이를 늘리고 내용은 바닥에 붙입니다. */
+.feed {
+  margin: -20px 32px 0;
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 0fr;
+}
+.feed-clip {
+  min-height: 44px; /* 누르기 전에도 종이 끝이 보입니다. */
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.printed .feed { grid-template-rows: 1fr; transition: grid-template-rows 1.7s steps(26, end); }
+
+.receipt {
+  flex-shrink: 0;
+  padding: 26px 18px 46px;
+  background: var(--paper);
+  /* 아래쪽 톱니 모양 절취선 */
+  --tooth: 12px;
+  mask:
+    linear-gradient(#000 0 0) top / 100% calc(100% - 5.5px) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 90deg, #0000 0) bottom / var(--tooth) 6px repeat-x;
+}
+
+h2 { font-size: 20px; font-weight: 800; }
+.hint { color: var(--muted); font-size: 14px; }
+
+.items { list-style: none; padding: 0; margin: 14px 0 0; border-top: 2px solid var(--ink); }
+.items label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.items input { width: 20px; height: 20px; accent-color: var(--ink); }
+.items .value { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
+.items input:not(:checked) ~ span { color: var(--muted); text-decoration: line-through; }
+
+.totals { border-top: 2px dashed var(--ink); padding-top: 12px; }
+.totals div { display: flex; justify-content: space-between; align-items: baseline; padding: 4px 0; }
+.totals dd { font-weight: 600; font-variant-numeric: tabular-nums; }
+.fee { color: var(--accent); }
+.net { font-size: 18px; font-weight: 800; }
+.net dd { font-size: 24px; font-weight: 800; }
+
+.fine { margin-top: 10px; color: var(--muted); font-size: 13px; }
+
+.apply {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 18px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--ink);
+  color: var(--paper);
+  font-size: 17px;
+  font-weight: 700;
+}
+.apply:disabled { background: #e6dfdb; color: var(--muted); cursor: default; }
+.done:not(:empty) { margin-top: 10px; font-size: 14px; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .printed .feed, .print { transition: none; }
+}
